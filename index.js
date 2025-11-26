@@ -1,17 +1,24 @@
 const express = require('express');
-moongose = require('mongoose');
+const mongoose = require('mongoose');
+const { createUser, getUsers } = require('./controller/userController');
+const blogRoutes = require('./router/blog_routes');
+
 const app = express();
+const port = 3000;
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-moongose.connect('mongodb://127.0.0.1:27017/test').then(() => {
+mongoose.connect('mongodb://127.0.0.1:27017/test').then(() => {
     console.log('Connected to MongoDB');
 }).catch((err) => {
     console.log(err);
 });
 
-app.listen(4334, () => {
+app.post('/users', createUser);
+app.get('/users', getUsers);
+app.use('/blogs', blogRoutes);
+
+app.listen(port, () => {
     console.log(`Server is running on port ${port}`);
 });
-
-const port = 3000;
